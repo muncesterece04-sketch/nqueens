@@ -1,0 +1,59 @@
+N-Queens experiment settings
+Repetitions per method and board size: 10
+Seed rule: repetition r (0-based) uses seed = 1000 + r
+Board sizes and evaluation budgets:
+  N = 4 : 5000 fitness evaluations
+  N = 8 : 20000 fitness evaluations
+  N = 16 : 100000 fitness evaluations
+  N = 32 : 300000 fitness evaluations
+
+Method A:
+  Board size (N)        : 8
+  Population size       : 100
+  Max generations       : 1000000
+  Max fitness evals     : 100000
+  Selection             : tournament (size 3)
+  Crossover (OX) prob.  : 0.900
+  Mutation              : swap, prob. 0.200 per offspring
+  Elite individuals     : 2
+  Random seed           : 12345
+  (board size, budget and seed are set per run)
+
+Method B:
+  Board size (N)        : 8
+  Population size       : 100
+  Max generations       : 1000000
+  Max fitness evals     : 100000
+  Selection             : rank
+  Crossover (OX) prob.  : 0.900
+  Mutation              : swap, prob. 0.200 per offspring
+  Elite individuals     : 2
+  Random seed           : 12345
+  (board size, budget and seed are set per run)
+
+Method C:
+  Board size (N)        : 8
+  Population size       : 100
+  Max generations       : 1000000
+  Max fitness evals     : 100000
+  Selection             : tournament (size 3)
+  Crossover (OX) prob.  : 0.900
+  Mutation              : swap, prob. 0.050 per offspring
+  Elite individuals     : 2
+  Random seed           : 12345
+  (board size, budget and seed are set per run)
+
+Method D:
+  Board size (N)        : 8
+  Population size       : 100
+  Max generations       : 1000000
+  Max fitness evals     : 100000
+  Selection             : tournament (size 3)
+  Crossover (OX) prob.  : 0.900
+  Mutation              : swap, prob. 0.800 per offspring
+  Elite individuals     : 2
+  Random seed           : 12345
+  (board size, budget and seed are set per run)
+
+Method random:
+  Random search (same budget, same seeds)

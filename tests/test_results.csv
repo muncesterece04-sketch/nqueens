@@ -1,0 +1,24 @@
+id,purpose,expected,actual,status
+T01,"Known valid chromosome [1,3,0,2] for N=4","conflicts=0, validator=valid solution","conflicts=0, validator=valid solution",PASS
+T02,"All queens on one diagonal [0,1,2,3]","conflicts=6 (all pairs), validator=diagonal","conflicts=6, validator=two queens share a diagonal",PASS
+T03,"Hand-calculated conflicts for [1,0,3,2]","conflicts=4","conflicts=4",PASS
+T04,"Duplicate row value [1,1,0,2]","validator=duplicate row","validator=two queens share a row",PASS
+T05,"Out-of-range row values (4 and -1)","both rejected as out of range","[1,4,0,2]: a row value is out of range; [-1,3,0,2]: a row value is out of range",PASS
+T06,"Initialization always produces permutations (N=1..40)","0 invalid out of 10000","0 invalid out of 10000",PASS
+T07,"OX worked example from the report (cuts 2..4)","child=[1,6,2,3,4,0,7,5]","child=[1,6,2,3,4,0,7,5]",PASS
+T08,"OX crossover always produces permutations (10000 pairs)","0 invalid children, 0 parents modified","0 invalid children, 0 parents modified",PASS
+T09,"Swap and inversion mutation preserve permutations (10000 each)","0 invalid, 0 wrong swaps","0 invalid, 0 swaps not changing exactly 2 genes",PASS
+T10,"Mutation probability 0 never mutates, 1 always mutates","prob 0: 0 changes; prob 1: 1000/1000 mutated","prob 0: 0 changes; prob 1: 1000/1000 mutated",PASS
+T11,"Crossover probability 0 (and mutation 0) copies parents","0 children differ","0 children differ from their parents",PASS
+T12,"Copies and children do not share memory with parents","originals unchanged","originals unchanged",PASS
+T13,"Invalid parameter values are rejected","11/11 invalid configs rejected, default accepted","11/11 invalid configs rejected, default accepted",PASS
+T14,"Odd population size (51, elite 2) keeps the size constant","every generation has 51 members; evals = 51 + gens*49","rc=0, 31 generations logged, 0 with wrong size, evals=1521",PASS
+T15,"Elitism: the best conflict count never gets worse","best conflicts increased 0 times","best conflicts increased 0 times in 279 generations",PASS
+T16,"Same seed and configuration reproduce the same search","GA runs identical, random search runs identical","GA runs identical (evals 29067/29067), random search runs identical",PASS
+T17,"Termination at the evaluation budget and generation limit (N=32)","budget run: evaluation_budget, evals=500; generation run: generation_limit, gens=3","budget run: evaluation_budget, evals=500; generation run: generation_limit, gens=3",PASS
+T18,"Unsuccessful run is reported as unsuccessful (random search N=32, 1000 evals)","found=0, reason=evaluation_budget, best_conflicts>0","found=0, reason=evaluation_budget, best_conflicts=8",PASS
+T19,"Every claimed solution passes the independent validator (60 runs)","claimed == valid","60 claimed solutions, 60 valid",PASS
+T20,"Special cases N=1, N=2, N=3 and N=0","N=1 found=1; N=2,3 no_solution_exists; N=0 rejected (rc=-1)","N=1 found=1; N=2 no_solution_exists; N=3 no_solution_exists; N=0 rc=-1",PASS
+T21,"Rank selection probabilities (P=4: 0.4, 0.3, 0.2, 0.1)","sum=1; shares within 0.01 of 0.4 0.3 0.2 0.1","sum=1.000; shares best..worst = 0.401 0.298 0.200 0.100",PASS
+T22,"Tournament (size 2) favours better but keeps weaker individuals","best about 0.4375, worst about 0.0625 (> 0)","best chosen 0.439, worst chosen 0.063",PASS
+T23,"Statistics helpers on {2,4,4,4,5,5,7,9}","mean=5.000 sd=2.138 median=4.500","mean=5.000 sd=2.138 median=4.500",PASS

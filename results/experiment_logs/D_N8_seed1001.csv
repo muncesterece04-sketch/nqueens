@@ -1,0 +1,5 @@
+generation,best_conflicts,average_conflicts,worst_conflicts,cumulative_evaluations,members
+0,1,4.8800,11,100,100
+1,1,4.5300,18,198,100
+2,1,4.1900,12,296,100
+3,0,4.0870,14,386,92
