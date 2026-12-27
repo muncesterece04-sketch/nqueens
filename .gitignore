@@ -1,0 +1,4 @@
+nqueens
+test_runner
+*.dSYM/
+.DS_Store
